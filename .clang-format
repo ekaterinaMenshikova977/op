@@ -1,0 +1,9 @@
+BasedOnStyle: Google
+InsertBraces: true
+IncludeCategories:
+  - Regex: '^<c(std[a-z]+|limits|stddef|stdio|stdlib|string|time|math)>'
+    Priority: 2
+  - Regex: '^<.*>'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4

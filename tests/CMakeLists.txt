@@ -32,3 +32,10 @@ target_compile_definitions(
 
 include(GoogleTest)
 gtest_discover_tests(hamarc_tests)
+
+add_executable(hamming_tests unit_tests.cpp)
+target_link_libraries(hamming_tests PRIVATE hamarc_lib GTest::gtest_main)
+gtest_discover_tests(hamming_tests)
+add_test(NAME HamArcCLI.ArchiveOperations
+  COMMAND ${CMAKE_COMMAND} -DHAMARC=$<TARGET_FILE:hamarc>
+          -P ${CMAKE_CURRENT_SOURCE_DIR}/archive_operations.cmake)
